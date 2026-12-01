@@ -55,8 +55,9 @@ textarea{width:100%;height:110px;background:var(--bg);border:1px solid var(--br)
 .cmp-chip{background:var(--card);border:1px solid var(--br);border-radius:10px;padding:10px;font-size:12px;color:var(--mut)}
 .cmp-chip b{display:block;font-size:18px;color:#fff;margin-top:2px}
 .cmp-head,.cmp-row{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:4px;align-items:center}
-.cmp-head{font-size:10px;font-weight:800;color:var(--mut);padding:0 2px 6px;text-align:center;word-break:break-word}
+.cmp-head{font-size:10px;font-weight:800;color:var(--mut);padding:8px 2px;text-align:center;word-break:break-word;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--br);margin:0 -2px 6px;border-radius:8px}
 .cmp-head span:first-child{text-align:left}
+.cmp-head span:not(:first-child){color:#fff;font-size:11px}
 .cmp-sec{margin:14px 0 6px;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:800;text-align:center;background:rgba(59,130,246,.12);color:#93c5fd;border:1px solid rgba(96,165,250,.4)}
 .cmp-mod{margin:10px 0 4px;font-size:12px;font-weight:800;color:#f5c76a}
 .cmp-row{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:8px 6px;margin-bottom:6px}
@@ -69,7 +70,7 @@ textarea{width:100%;height:110px;background:var(--bg);border:1px solid var(--br)
 .rate-box{border:1px solid var(--br);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rate-box label{font-size:14px;font-weight:700;color:#f5c76a}
 .chk{display:flex;gap:8px;align-items:center;font-size:13px;color:#cbd5e1;margin-bottom:12px}
-.tabs{grid-template-columns:repeat(3,1fr)}.tabs .tab{font-size:13px;padding:11px 2px}
+.tabs{grid-template-columns:repeat(2,1fr)}.tabs .tab{font-size:13px;padding:10px 2px}
 .btn-b{background:#3b82f6;color:#fff}
 .dgt{font-size:13px;font-weight:800;color:#f5c76a;margin:14px 0 6px}
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -102,6 +103,28 @@ details.dsel{margin-top:12px;color:var(--mut);font-size:13px}details.dsel summar
   .paper .pb{break-before:avoid;page-break-before:avoid;margin-top:8px}
   @page{size:A4;margin:0}
 }
+.buy-card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:12px;margin-bottom:12px}
+.buy-card .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.buy-card .top input{flex:1;background:var(--bg);border:1px solid var(--br);color:#fff;padding:9px 10px;border-radius:8px;font-size:14px;font-weight:700;outline:none}
+.buy-date{font-size:11px;color:var(--mut);white-space:nowrap}
+.btn-del{background:#7f1d1d;color:#fff;border:none;padding:9px 11px;border-radius:8px;font-size:13px;cursor:pointer}
+.buy-row{display:grid;gap:4px;align-items:center;background:var(--card);border:1px solid var(--br);border-radius:12px;padding:8px 6px;margin-bottom:6px}
+.buy-name{font-size:12px;font-weight:700;line-height:1.3;text-align:left}
+.buy-cell{text-align:center;border-radius:8px;padding:6px 2px;font-size:12px;font-weight:800;color:#cbd5e1}
+.buy-cell.max{background:rgba(74,222,128,.16);color:var(--green)}.buy-cell.none{color:#475569}
+.buy-mine{border-radius:8px;padding:6px 2px;font-weight:900;background:rgba(245,199,106,.14);color:#f5c76a;text-align:center;border:1px dashed #f5c76a}
+.buy-mod{margin:12px 0 4px;font-size:12px;font-weight:800;color:#f5c76a}
+.buy-head{display:grid;gap:4px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 2px;border-radius:8px;border-bottom:1px solid var(--br);margin-bottom:6px;font-size:10px;font-weight:800}
+.buy-head>span{text-align:center;color:#cbd5e1}.buy-head>span:first-child{text-align:left;color:var(--mut)}
+.mk-card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:12px;margin-bottom:14px}
+.mk-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.mk-row2 label{font-size:11px;color:var(--mut);display:block}
+.mk-row2 input,.mk-row2 textarea{width:100%;margin-top:3px;background:var(--bg);border:1px solid var(--br);color:#fff;padding:9px 10px;border-radius:8px;font-size:14px;outline:none}
+.mk-res{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.35);border-radius:12px;padding:12px;margin-top:10px}
+.mk-big{font-size:20px;font-weight:900;color:var(--green)}
+.mk-sub{font-size:12px;color:var(--mut);margin-top:2px}
+.mk-comp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--br);border-radius:8px;padding:6px 8px;margin-top:6px;font-size:12px}
+.mk-comp b{color:#f5c76a}
 .ov{position:fixed;inset:0;background:#000;z-index:99;overflow:auto;text-align:center;padding:10px}
 .ov img{width:100%;max-width:600px}.ov p{color:#fff}.ov button{padding:12px 20px;margin:4px;border:0;border-radius:8px;font-weight:700;font-size:15px}
 </style>
@@ -112,6 +135,7 @@ details.dsel{margin-top:12px;color:var(--mut);font-size:13px}details.dsel summar
     <button class="tab on" id="tabShow" onclick="setView('show')">📋 Витрина</button>
     <button class="tab" id="tabCmp" onclick="setView('cmp')">⚖️ Сравнение</button>
     <button class="tab" id="tabDoc" onclick="setView('doc')">📄 Договор</button>
+    <button class="tab" id="tabBuy" onclick="setView('buy')">🔄 Скупка</button>
   </div>
 
   <div id="viewShow">
@@ -184,6 +208,38 @@ details.dsel{margin-top:12px;color:var(--mut);font-size:13px}details.dsel summar
     </div>
     <div id="docCalc" class="note"></div>
     <div id="docPaper" class="paper"></div>
+  </div>
+
+  <div id="viewBuy" style="display:none">
+    <div class="note" style="margin:0 0 10px">Вставляйте сюда цены скупки от местных перекупов (модель, память, цена). Для каждого перекупа — своя карточка: имя, дата и список цен. Когда перекуп присылает новые цены (например, через месяц), просто вставьте их заново в его карточку и нажмите «Сохранить» — прежние цены не теряются, они остаются в истории. Колонка «Моя цена» — ваша собственная оценка по каждой позиции, её можно менять в любой момент, она сохраняется отдельно от цен перекупов.</div>
+    <div id="buyCards"></div>
+    <button class="btn btn-clear" style="width:100%;margin-bottom:16px" onclick="buyAddSource()">➕ Добавить перекупа</button>
+    <div id="buyTable"></div>
+
+    <div class="mk-card">
+      <div class="dgt" style="margin-top:0">📚 База рыночных цен (ориентир)</div>
+      <div class="note">Сюда вставьте присланный кем-то срез рыночных цен (список моделей с ценами и, если есть, АКБ/состоянием в скобках). Сохраните один раз — при появлении новой версии просто замените текст и сохраните заново.</div>
+      <textarea id="mkBaseText" style="height:160px" placeholder="18 Pro Max 256GB (eSIM, Black) — 117 000 ₽&#10;17 Pro 256GB — 75 000 ₽ (АКБ 93%)..."></textarea>
+      <button class="btn btn-calc" style="width:100%;margin-top:8px" onclick="mkSaveBase()">💾 Сохранить базу цен</button>
+      <div id="mkBaseInfo" class="note" style="margin:8px 0 0"></div>
+    </div>
+
+    <div class="mk-card">
+      <div class="dgt" style="margin-top:0">🎯 Оценка телефона клиента</div>
+      <div class="note">Введите параметры телефона, который принёс клиент, — сравню с базой цен и дам ориентир.</div>
+      <input class="name-input" id="mkModel" list="mkModelList" placeholder="Модель, напр. 16 Pro Max">
+      <datalist id="mkModelList"></datalist>
+      <div class="mk-row2">
+        <label>Память<input id="mkStorage" placeholder="256"></label>
+        <label>АКБ, %<input id="mkBattery" type="number" placeholder="89"></label>
+      </div>
+      <textarea id="mkNotes" style="height:70px" placeholder="Особенности: трещина на стекле, экран менялся, без коробки..."></textarea>
+      <div class="mk-row2">
+        <label>Ваша маржа на перепродаже, %<input id="mkMargin" type="number" value="15"></label>
+        <label style="display:flex;align-items:flex-end"><button class="btn btn-calc" style="width:100%" onclick="mkEstimate()">Оценить</button></label>
+      </div>
+      <div id="mkResult"></div>
+    </div>
   </div>
 </div>
 
@@ -418,12 +474,13 @@ function colorDot(c) {
 
 /* ================= ВИТРИНА ================= */
 window.setView = v => {
-  for (const k of ['Show', 'Cmp', 'Doc']) {
+  for (const k of ['Show', 'Cmp', 'Doc', 'Buy']) {
     const on = v.toLowerCase() === k.toLowerCase();
     $('view' + k).style.display = on ? 'block' : 'none';
     $('tab' + k).classList.toggle('on', on);
   }
   if (v === 'doc') docOpen();
+  if (v === 'buy') buyRender();
 };
 window.onRate = () => { if (cmpRows.length) runCompare(); };
 
@@ -600,6 +657,7 @@ window.shareText = k => { const t = blockText(k); if (navigator.share) navigator
 
 /* ================= СРАВНЕНИЕ ================= */
 const SIDES = ['a', 'b', 'c', 'd'];
+const SRC_PAL = ['#fbbf24', '#38bdf8', '#f472b6', '#a78bfa', '#34d399', '#fb7185', '#facc15', '#60a5fa'];
 window.runCompare = () => {
   const ign = $('ignSim').checked, map = new Map();
   SIDES.forEach(s => {
@@ -648,7 +706,7 @@ function renderCompare() {
     <button class="btn btn-calc" style="width:100%;margin-bottom:12px" onclick="cmpToShow()">✅ Самые выгодные → в витрину</button>
     <div class="seg" style="grid-template-columns:1fr 1fr"><button class="${grp ? 'on' : ''}" onclick="setCmpMode('grp')">По моделям и памяти</button><button class="${grp ? '' : 'on'}" onclick="setCmpMode('diff')">Сначала выгодные</button></div>
     ${filtersHTML(cmpRows)}
-    <div class="cmp-head"><span>Позиция</span>${names.map(n => `<span>${n}</span>`).join('')}</div>`;
+    <div class="cmp-head"><span>Позиция</span>${names.map((n, i) => `<span style="background:${SRC_PAL[i]};color:#000;border-radius:8px;padding:5px 3px;font-weight:900;font-size:11px">${n}</span>`).join('')}</div>`;
   let ls = null, lm = null, lg = null;
   rows.forEach(r => {
     let nm;
@@ -975,6 +1033,226 @@ function docHTML(d, s) {
 ${sch}
 <table class="sig"><tr><td>Продавец:<br><br>______________ / ${esc(shortName(s.sfio)) || '____________'}</td><td>Покупатель:<br><br>______________ / ${esc(shortName(d.fio)) || '____________'}</td></tr></table>`;
 }
+/* ================= СКУПКА Б/У ================= */
+let buyStore = { order: [], data: {} };
+try { const sv = JSON.parse(localStorage.getItem('fzBuy') || 'null'); if (sv && sv.order) buyStore = sv; } catch (e) {}
+let buyMine = {}; try { buyMine = JSON.parse(localStorage.getItem('fzBuyMine') || '{}'); } catch (e) {}
+function buySavePersist() { try { localStorage.setItem('fzBuy', JSON.stringify(buyStore)); } catch (e) {} }
+function buySaveMine() { try { localStorage.setItem('fzBuyMine', JSON.stringify(buyMine)); } catch (e) {} }
+
+function buyCardsHTML() {
+  if (!buyStore.order.length) buyStore.order = ['Перекуп 1', 'Перекуп 2'], buyStore.data = { 'Перекуп 1': { date: '', text: '', hist: [] }, 'Перекуп 2': { date: '', text: '', hist: [] } };
+  return buyStore.order.map((name, i) => {
+    const d = buyStore.data[name] || { date: '', text: '', hist: [] };
+    const histN = (d.hist || []).length;
+    return `<div class="buy-card">
+      <div class="top">
+        <input value="${esc(name)}" oninput="buyRename(${i}, this.value)" placeholder="Имя перекупа">
+        <span class="buy-date">${d.date ? '📅 ' + d.date : 'нет цен'}${histN ? ' · история: ' + histN : ''}</span>
+        <button class="btn-del" onclick="buyRemoveSource(${i})">🗑</button>
+      </div>
+      <textarea id="buySrc${i}" placeholder="18 Pro 256 — 90000&#10;18 Pro Max 512 Black — 115000...">${esc(d.text || '')}</textarea>
+      <button class="btn btn-calc" style="width:100%" onclick="buySaveSource(${i})">💾 Сохранить цены этого перекупа</button>
+    </div>`;
+  }).join('');
+}
+window.buyAddSource = () => {
+  const name = 'Перекуп ' + (buyStore.order.length + 1);
+  buyStore.order.push(name); buyStore.data[name] = { date: '', text: '', hist: [] };
+  buySavePersist(); buyRender();
+};
+window.buyRemoveSource = i => {
+  const name = buyStore.order[i];
+  if (!confirm('Удалить перекупа «' + name + '» и все его сохранённые цены?')) return;
+  buyStore.order.splice(i, 1); delete buyStore.data[name];
+  buySavePersist(); buyRender();
+};
+window.buyRename = (i, val) => {
+  const old = buyStore.order[i], nv = val.trim() || old;
+  if (nv === old) return;
+  buyStore.data[nv] = buyStore.data[old]; delete buyStore.data[old];
+  buyStore.order[i] = nv; buySavePersist();
+};
+window.buySaveSource = i => {
+  const name = buyStore.order[i], text = $('buySrc' + i).value;
+  const d = buyStore.data[name] || (buyStore.data[name] = { date: '', text: '', hist: [] });
+  if (d.text && d.text.trim()) { d.hist = d.hist || []; d.hist.push({ date: d.date, text: d.text }); if (d.hist.length > 24) d.hist.shift(); }
+  d.text = text; d.date = fmtD(new Date());
+  buySavePersist(); buyRender();
+};
+
+const buyKey = it => [it.model.toUpperCase(), it.storage, /^glacier$/i.test(it.color) ? 'BLUE' : (it.color || '').toUpperCase()].join('|');
+function buyRender() {
+  $('buyCards').innerHTML = buyCardsHTML();
+  const names = buyStore.order, map = new Map();
+  names.forEach(name => {
+    const d = buyStore.data[name]; if (!d || !d.text) return;
+    parseList(d.text).forEach(it => {
+      const k = buyKey(it);
+      let r = map.get(k); if (!r) { r = { model: it.model, storage: it.storage, color: it.color, gb: it.gb, memN: it.memN, vals: {} }; map.set(k, r); }
+      if (r.vals[name] == null || it.buyPrice > r.vals[name]) r.vals[name] = it.buyPrice;
+    });
+  });
+  if (!map.size) { $('buyTable').innerHTML = ''; return; }
+  const rows = sortList([...map.values()]).map(r => map.get(buyKey(r)));
+  let h = `<div class="buy-head" style="grid-template-columns:1.3fr repeat(${names.length},1fr) 1fr"><span>Позиция</span>${names.map((n, i) => `<span style="background:${SRC_PAL[i % SRC_PAL.length]};color:#000;border-radius:8px;padding:4px 2px">${esc(n)}</span>`).join('')}<span style="color:#f5c76a">Моя цена</span></div>`;
+  let lastModel = null;
+  rows.forEach(r => {
+    if (r.model !== lastModel) { h += `<div class="buy-mod">${esc(r.model.toUpperCase())}</div>`; lastModel = r.model; }
+    const vals = names.map(n => r.vals[n]), valid = vals.filter(v => v != null), max = valid.length ? Math.max(...valid) : null;
+    const cells = vals.map(v => v == null ? '<div class="buy-cell none">—</div>' : `<div class="buy-cell${v === max ? ' max' : ''}">${fmt(v)}</div>`).join('');
+    const k = buyKey(r), mine = buyMine[k];
+    const nm = [r.storage, r.color].filter(Boolean).join(' • ') || r.model;
+    h += `<div class="buy-row" style="grid-template-columns:1.3fr repeat(${names.length},1fr) 1fr">
+      <div class="buy-name">${esc(nm)}</div>${cells}
+      <div class="buy-mine" contenteditable="true" data-bk="${esc(k)}">${mine != null ? fmt(mine) : (max != null ? fmt(max) : '')}</div></div>`;
+  });
+  $('buyTable').innerHTML = h;
+}
+document.addEventListener('focusout', e => {
+  if (e.target && e.target.dataset && e.target.dataset.bk !== undefined) {
+    const d = e.target.textContent.replace(/\D/g, '');
+    if (d === '') delete buyMine[e.target.dataset.bk]; else buyMine[e.target.dataset.bk] = Number(d);
+    e.target.textContent = d ? fmt(Number(d)) : '';
+    buySaveMine();
+  }
+});
+
+/* ================= ОЦЕНКА ПО РЫНОЧНОЙ БАЗЕ ================= */
+const MK_MODEL_RE = /(?:iphone\s*)?(?<![a-zа-яё0-9])(\d{1,2})\s*(про\s*макс|pro\s*max|промакс|про|pro|макс|max)?(?![a-zа-яё0-9])/i;
+function mkNormModel(numStr, kindStr) {
+  let kind = (kindStr || '').toLowerCase().replace(/\s+/g, '');
+  if (/промакс|promax/.test(kind) || (/макс|max/.test(kind) && /про|pro/.test(kind))) kind = 'promax';
+  else if (/макс|max/.test(kind)) kind = 'max';
+  else if (/про|pro/.test(kind)) kind = 'pro';
+  else kind = '';
+  if (kind === 'promax' || kind === 'max') return numStr + ' Pro Max';
+  if (kind === 'pro') return numStr + ' Pro';
+  return numStr;
+}
+function mkFindModel(line) {
+  if (/\b(samsung|galaxy|redmi|xiaomi|poco|honor)\b/i.test(line)) {
+    const sm = line.match(/^(.*?)\s*(?:\d{1,2}\/)?\d{2,4}\s*(?:gb|тб|гб)\b/i);
+    if (sm && sm[1].trim()) return sm[1].trim().replace(/\s+$/, '');
+  }
+  if (/\bair\b/i.test(line)) return 'iPhone Air';
+  const m = line.match(MK_MODEL_RE);
+  if (m && +m[1] >= 6 && +m[1] <= 19) return mkNormModel(m[1], m[2]);
+  return null;
+}
+function mkFindStorage(line) {
+  let m = line.match(/\b\d{1,2}\/(\d{2,4})\s*(?:gb|гб)\b/i);
+  if (m) return romLbl(+m[1]);
+  m = line.match(/\b(64|128|256|512|1024)\s*(?:gb|гб)\b/i) || line.match(/\b(1|2)\s*(?:tb|тб)\b/i);
+  if (!m) return '';
+  const n = +m[1];
+  return romLbl(/tb|тб/i.test(m[0]) ? n * 1024 : n);
+}
+function mkFindBattery(s) {
+  let m = s.match(/акб\D{0,6}(\d{2,3})\s*%?/i); if (m) return +m[1];
+  m = s.match(/(\d{2,3})\s*%/); if (m) return +m[1];
+  return null;
+}
+function mkParsePrices(s) {
+  return s.split('/').map(chunk => {
+    const m = chunk.match(/(\d[\d\s]{2,7}\d|\d{3,6})\s*(?:₽|руб|р\.?)?/);
+    return m ? +m[1].replace(/\s/g, '') : null;
+  }).filter(v => v != null && v >= 500);
+}
+function mkParseLine(raw) {
+  let line = raw.trim().replace(/^[-•]\s*/, '');
+  if (!line) return null;
+  const dashIdx = line.indexOf('—');
+  if (dashIdx < 0) return null;
+  let left = line.slice(0, dashIdx).trim(), right = line.slice(dashIdx + 1).trim();
+  const model = mkFindModel(left);
+  if (!model) return null;
+  const storage = mkFindStorage(left);
+  let colors = [];
+  const pm = left.match(/\(([^)]*)\)/);
+  if (pm) colors = pm[1].split(',').map(x => x.trim()).filter(x => x && !/sim|есим|сим/i.test(x)).flatMap(x => x.split('/').map(y => y.trim()));
+  let notes = '', battery = null;
+  const tail = right.match(/\(([^)]*)\)\s*$/);
+  if (tail) { notes = tail[1]; battery = mkFindBattery(notes); right = right.slice(0, tail.index).trim(); }
+  const prices = mkParsePrices(right);
+  if (!prices.length) return null;
+  return { model, storage, colors, battery, notes, priceMid: prices.reduce((a, b) => a + b, 0) / prices.length };
+}
+function mkParseBase(text) { return text.split(/\r?\n/).map(mkParseLine).filter(Boolean); }
+
+let mkBase = [];
+try { const sv = JSON.parse(localStorage.getItem('fzMarketBase') || 'null'); if (sv) { $('mkBaseText') && ($('mkBaseText').value = sv.text || ''); mkBase = sv.rows || []; } } catch (e) {}
+function mkBaseInfo() {
+  if (!$('mkBaseInfo')) return;
+  $('mkBaseInfo').textContent = mkBase.length ? `В базе ${mkBase.length} позиций.` : 'База пуста — вставьте цены выше и сохраните.';
+  const dl = $('mkModelList');
+  if (dl) dl.innerHTML = [...new Set(mkBase.map(r => r.model))].sort().map(m => `<option value="${esc(m)}">`).join('');
+}
+window.mkSaveBase = () => {
+  const text = $('mkBaseText').value;
+  mkBase = mkParseBase(text);
+  try { localStorage.setItem('fzMarketBase', JSON.stringify({ text, rows: mkBase })); } catch (e) {}
+  mkBaseInfo();
+  if (!mkBase.length) alert('Не удалось найти ни одной позиции. Проверьте формат (нужно тире «—» перед ценой).');
+};
+mkBaseInfo();
+
+const MK_PENALTY = [
+  [/не вскрыва|не вскрыт/i, 0],
+  [/трещин|скол|разбит/i, 0.08],
+  [/менял(ся|ась|ись)|заменен/i, 0.04],
+  [/не работает|не раб\b/i, 0.12],
+  [/царапин/i, 0.03],
+  [/коцк/i, 0.02],
+  [/без короб|без компл/i, 0.02],
+  [/без сим|iCloud|айклауд/i, 0.15]
+];
+window.mkEstimate = () => {
+  const modelIn = $('mkModel').value.trim();
+  if (!modelIn) return alert('Введите модель');
+  const storIn = $('mkStorage').value.trim();
+  const storNorm = storIn ? romLbl(/т[бb]/i.test(storIn) ? parseInt(storIn) * 1024 : +storIn.replace(/\D/g, '')) : '';
+  const battIn = $('mkBattery').value ? +$('mkBattery').value : null;
+  const notes = $('mkNotes').value || '';
+  const margin = Math.max(0, Number($('mkMargin').value) || 0);
+
+  if (!mkBase.length) return alert('Сначала сохраните базу рыночных цен выше.');
+  let matches = mkBase.filter(r => r.model.toLowerCase() === modelIn.toLowerCase());
+  let storageMatched = true;
+  if (storNorm) {
+    const exact = matches.filter(r => r.storage === storNorm);
+    if (exact.length) matches = exact; else storageMatched = false;
+  }
+  if (!matches.length) { $('mkResult').innerHTML = '<div class="note">В базе нет позиций с такой моделью. Проверьте написание (как в базе) или сохраните более свежую базу.</div>'; return; }
+
+  const vals = matches.map(r => {
+    const adj = battIn != null && r.battery != null ? r.priceMid * (1 + 0.006 * (battIn - r.battery)) : r.priceMid;
+    return { ...r, adj };
+  });
+  vals.sort((a, b) => a.adj - b.adj);
+  const mid = vals.map(v => v.adj), n = mid.length;
+  const median = n % 2 ? mid[(n - 1) / 2] : (mid[n / 2 - 1] + mid[n / 2]) / 2;
+
+  let penalty = 0, hits = [];
+  MK_PENALTY.forEach(([re, p]) => { if (re.test(notes) && p > 0) { penalty += p; hits.push(re.source); } });
+  penalty = Math.min(penalty, 0.35);
+
+  const marketEst = Math.round(median * (1 - penalty) / 100) * 100;
+  const buyEst = Math.round(marketEst * (1 - margin / 100) / 100) * 100;
+
+  let h = `<div class="mk-res">
+    <div class="mk-sub">Рыночная цена перепродажи (по ${n} похожим позициям${storageMatched ? '' : ', память не совпала — ориентир приблизительный'}${penalty ? ', минус ' + Math.round(penalty * 100) + '% за дефекты' : ''})</div>
+    <div class="mk-big">${fmt(marketEst)} ₽</div>
+    <div class="mk-sub" style="margin-top:8px">Рекомендуемая цена скупки у клиента (маржа ${margin}%)</div>
+    <div class="mk-big" style="color:#f5c76a">${fmt(buyEst)} ₽</div>
+  </div>
+  <div class="note" style="margin:8px 0 4px">Похожие позиции из базы:</div>`;
+  vals.slice(0, 8).forEach(v => {
+    h += `<div class="mk-comp"><span>${esc(v.storage || '—')}${v.colors.length ? ' • ' + esc(v.colors.join('/')) : ''}</span><span>${v.battery != null ? 'АКБ ' + v.battery + '%' : '—'}</span><b>${fmt(Math.round(v.priceMid))} ₽</b></div>`;
+  });
+  $('mkResult').innerHTML = h;
+};
+
 docBuild();
 
 </script>
