@@ -125,6 +125,9 @@ details.dsel{margin-top:12px;color:var(--mut);font-size:13px}details.dsel summar
 .mk-sub{font-size:12px;color:var(--mut);margin-top:2px}
 .mk-comp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--br);border-radius:8px;padding:6px 8px;margin-top:6px;font-size:12px}
 .mk-comp b{color:#f5c76a}
+.mk-prev-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--br);border-radius:8px;padding:7px 9px;margin-top:6px;font-size:12px}
+.mk-prev-row small{color:var(--mut);display:block;margin-top:2px}
+.mk-prev-del{background:#7f1d1d;color:#fff;border:none;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;flex-shrink:0}
 .ov{position:fixed;inset:0;background:#000;z-index:99;overflow:auto;text-align:center;padding:10px}
 .ov img{width:100%;max-width:600px}.ov p{color:#fff}.ov button{padding:12px 20px;margin:4px;border:0;border-radius:8px;font-weight:700;font-size:15px}
 </style>
@@ -222,6 +225,16 @@ details.dsel{margin-top:12px;color:var(--mut);font-size:13px}details.dsel summar
       <textarea id="mkBaseText" style="height:160px" placeholder="18 Pro Max 256GB (eSIM, Black) — 117 000 ₽&#10;17 Pro 256GB — 75 000 ₽ (АКБ 93%)..."></textarea>
       <button class="btn btn-calc" style="width:100%;margin-top:8px" onclick="mkSaveBase()">💾 Сохранить базу цен</button>
       <div id="mkBaseInfo" class="note" style="margin:8px 0 0"></div>
+    </div>
+
+    <div class="mk-card">
+      <div class="dgt" style="margin-top:0">📥 Импорт выгрузки чата (WhatsApp/Telegram)</div>
+      <div class="note">В WhatsApp: откройте чат → «Ещё» → «Экспорт чата» → «Без медиафайлов» и отправьте файл сюда. Я найду в переписке объявления о телефонах с ценами (АКБ, память, цвет) и добавлю их в базу. При повторной загрузке того же чата уже добавленные сообщения не задвоятся.</div>
+      <input type="file" id="mkChatFile" accept=".txt" onchange="mkChatFileLoad(event)" style="color:#fff;margin-bottom:8px">
+      <textarea id="mkChatText" style="height:90px" placeholder="...или вставьте текст выгрузки сюда вручную"></textarea>
+      <button class="btn btn-calc" style="width:100%;margin-top:8px" onclick="mkChatScan()">🔎 Разобрать выгрузку</button>
+      <div id="mkChatInfo" class="note" style="margin:8px 0 0"></div>
+      <div id="mkChatPreview"></div>
     </div>
 
     <div class="mk-card">
@@ -1117,6 +1130,137 @@ document.addEventListener('focusout', e => {
     buySaveMine();
   }
 });
+
+/* ================= ИМПОРТ ВЫГРУЗКИ ЧАТА (WhatsApp/Telegram) ================= */
+function ccStripInvisible(s) { return s.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff\uf8ff]/g, '').replace(/\u00a0/g, ' '); }
+function ccSplitChat(raw) {
+  const text = ccStripInvisible(raw).replace(/\r\n/g, '\n');
+  const HEAD = /^\[(\d{2}\.\d{2}\.\d{4}), (\d{2}:\d{2}:\d{2})\] ([^:]+): ([\s\S]*)$/;
+  const msgs = []; let cur = null;
+  for (const line of text.split('\n')) {
+    const m = line.match(HEAD);
+    if (m) { if (cur) msgs.push(cur); cur = { date: m[1], time: m[2], sender: m[3].trim(), body: m[4] }; }
+    else if (cur) cur.body += '\n' + line;
+  }
+  if (cur) msgs.push(cur);
+  return msgs;
+}
+const CC_MODEL_RE = /(?:iphone\s*)?(?<![a-zа-яё0-9])(\d{1,2})\s*(про\s*макс|pro\s*max|промакс|про|pro|макс|max)?(?![a-zа-яё0-9])/i;
+function ccNormModel(numStr, kindStr) {
+  let kind = (kindStr || '').toLowerCase().replace(/\s+/g, '');
+  if (/промакс|promax/.test(kind) || (/макс|max/.test(kind) && /про|pro/.test(kind))) kind = 'promax';
+  else if (/макс|max/.test(kind)) kind = 'max';
+  else if (/про|pro/.test(kind)) kind = 'pro';
+  else kind = '';
+  if (kind === 'promax' || kind === 'max') return numStr + ' Pro Max';
+  if (kind === 'pro') return numStr + ' Pro';
+  return numStr;
+}
+const CC_PHONE_RE = /\+?\d[\d\s\-()]{8,14}\d/;
+const CC_SKIP_LINE = /куплю|предложите|предложк|нужен|нужна|ищу|кто продаст|кто есть|у кого есть|обменник|дайте цену|сколько стоит/i;
+const CC_SKIP_MSG = /авто\b|пробег|\bvin\b|\bптс\b|rayban|ray-ban|рейбан|очки|fenix|garmin|часы\b|ps\s?5\b|плейстейшн|playstation|макбук|macbook|шумка|тонировк/i;
+function ccFindModel(line) {
+  if (/ipad/i.test(line)) return null;
+  if (/\bair\b/i.test(line) && !/airpods/i.test(line)) return 'iPhone Air';
+  if (/\bduo\b/i.test(line)) { const m = line.match(/(\d{1,2})\s*duo|duo\s*(\d{1,2})/i); return (m ? (m[1] || m[2] || '') : '') + ' Duo'; }
+  if (/\b(samsung|galaxy|redmi|xiaomi|poco|honor)\b/i.test(line)) {
+    const sm = line.match(/^(.*?)\s*(?:\d{1,2}\/)?\d{2,4}\s*(?:gb|тб|гб)\b/i);
+    if (sm && sm[1].trim()) return sm[1].trim().replace(/\s+$/, '');
+  }
+  const m = line.match(CC_MODEL_RE);
+  if (m && +m[1] >= 6 && +m[1] <= 19) return ccNormModel(m[1], m[2]);
+  return null;
+}
+function ccFindStorage(line) {
+  let m = line.match(/\b\d{1,2}\/(\d{2,4})\s*(?:gb|гб)\b/i);
+  if (m) return romLbl(+m[1]);
+  m = line.match(/\b(64|128|256|512|1024)\s*(?:gb|гб)?\b/i) || line.match(/\b(1|2)\s*(?:tb|тб|трб)\b/i);
+  if (!m) return '';
+  const n = +m[1];
+  return romLbl(/tb|тб|трб/i.test(m[0]) ? n * 1024 : n);
+}
+function ccFindBattery(s) {
+  let m = s.match(/(\d{2,3})\s*%/); if (m) return +m[1];
+  m = s.match(/(\d{2,3})\s*акб/i); if (m) return +m[1];
+  m = s.match(/акб\D{0,6}(\d{2,3})/i); if (m) return +m[1];
+  return null;
+}
+function ccFindPriceAny(line) {
+  if (CC_PHONE_RE.test(line) && !(/₽|руб|р\.|тыс/i.test(line) || /^\s*\d{4,6}\s*$/.test(line))) return null;
+  let m;
+  if ((m = line.match(/цена\s*:?\s*(\d{1,3})[.,’'](\d{3})(?!\d)/i))) return +m[1] * 1000 + +m[2];
+  if ((m = line.match(/цена\s*:?\s*(\d{4,7})(?!\d)/i))) return +m[1];
+  if ((m = line.match(/(?<!\d)(\d{1,3})[.,’'](\d{3})\s*(?:₽|руб|р\.?)(?![a-zа-яё0-9])/i))) return +m[1] * 1000 + +m[2];
+  if ((m = line.match(/(?<!\d)(\d{2,3})\s*(?:тыс\.?|ты\.|т)(?![a-zа-яё0-9])/i))) return +m[1] * 1000;
+  if ((m = line.match(/(?<!\d)(\d{4,7})\s*(?:₽|руб|р\.?)(?![a-zа-яё])/i))) return +m[1];
+  return null;
+}
+function ccParseChatForPhones(raw) {
+  const msgs = ccSplitChat(raw), out = [];
+  for (const msg of msgs) {
+    if (CC_SKIP_MSG.test(msg.body)) continue;
+    const lines = msg.body.split('\n').map(l => l.trim());
+    let cur = { model: null, storage: '' };
+    for (const line of lines) {
+      if (!line) continue;
+      if (CC_SKIP_LINE.test(line)) { cur = { model: null, storage: '' }; continue; }
+      const storage = ccFindStorage(line), battery = ccFindBattery(line), price = ccFindPriceAny(line);
+      const bare = line.replace(/цена\s*:?|видео отсутствует|изображение отсутствует|без торга|торг\S*|₽|руб\.?|[0-9\s.,'’:()₽%\-]/gi, '').trim();
+      const model = bare.length > 1 ? ccFindModel(line) : null;
+      if (model) { cur.model = model; if (storage) cur.storage = storage; }
+      else if (storage) cur.storage = storage;
+      if (price != null && cur.model) out.push({ model: cur.model, storage: cur.storage, colors: [], battery, notes: line, priceMid: price, date: msg.date, sender: msg.sender, hash: msg.date + '|' + msg.sender + '|' + line });
+    }
+  }
+  return out;
+}
+
+let ccImportedHashes = new Set();
+try { (JSON.parse(localStorage.getItem('fzChatHash') || '[]')).forEach(h => ccImportedHashes.add(h)); } catch (e) {}
+let ccPending = [];
+
+window.mkChatFileLoad = e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { $('mkChatText').value = r.result; };
+  r.readAsText(f, 'utf-8');
+};
+
+window.mkChatScan = () => {
+  const text = $('mkChatText').value;
+  if (!text.trim()) return alert('Загрузите файл или вставьте текст выгрузки.');
+  const all = ccParseChatForPhones(text);
+  const fresh = all.filter(r => !ccImportedHashes.has(r.hash));
+  const dup = all.length - fresh.length;
+  ccPending = fresh;
+  $('mkChatInfo').textContent = `Найдено позиций: ${all.length}. Новых (ещё не добавленных): ${fresh.length}.` + (dup ? ` Уже были добавлены ранее: ${dup}.` : '');
+  if (!fresh.length) { $('mkChatPreview').innerHTML = all.length ? '<div class="note">Все найденные позиции уже есть в базе.</div>' : ''; return; }
+  mkChatRenderPreview();
+};
+function mkChatRenderPreview() {
+  let h = ccPending.map((r, i) => `<div class="mk-prev-row" data-i="${i}">
+      <div><b>${esc(r.model)}</b> ${esc(r.storage)} ${r.battery != null ? '· АКБ ' + r.battery + '%' : ''} — <b>${fmt(r.priceMid)} ₽</b>
+      <small>${esc(r.date)} · ${esc(r.sender)} · ${esc(r.notes.slice(0, 60))}</small></div>
+      <button class="mk-prev-del" onclick="mkChatRemovePending(${i})">✕</button></div>`).join('');
+  h += `<button class="btn btn-calc" style="width:100%;margin-top:10px" onclick="mkChatConfirm()">✅ Добавить ${ccPending.length} позиций в базу</button>`;
+  $('mkChatPreview').innerHTML = h;
+}
+window.mkChatRemovePending = i => { ccPending.splice(i, 1); if (!ccPending.length) { $('mkChatPreview').innerHTML = '<div class="note">Список пуст.</div>'; return; } mkChatRenderPreview(); };
+window.mkChatConfirm = () => {
+  if (!ccPending.length) return;
+  mkBase = mkBase.concat(ccPending);
+  ccPending.forEach(r => ccImportedHashes.add(r.hash));
+  try {
+    localStorage.setItem('fzChatHash', JSON.stringify([...ccImportedHashes]));
+    const sv = JSON.parse(localStorage.getItem('fzMarketBase') || '{}');
+    localStorage.setItem('fzMarketBase', JSON.stringify({ text: sv.text || '', rows: mkBase }));
+  } catch (e) {}
+  $('mkChatInfo').textContent = `Добавлено в базу: ${ccPending.length} позиций.`;
+  $('mkChatPreview').innerHTML = '';
+  ccPending = [];
+  mkBaseInfo();
+};
+
 
 /* ================= ОЦЕНКА ПО РЫНОЧНОЙ БАЗЕ ================= */
 const MK_MODEL_RE = /(?:iphone\s*)?(?<![a-zа-яё0-9])(\d{1,2})\s*(про\s*макс|pro\s*max|промакс|про|pro|макс|max)?(?![a-zа-яё0-9])/i;
