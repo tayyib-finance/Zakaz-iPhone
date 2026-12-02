@@ -229,8 +229,8 @@ details.dsel{margin-top:12px;color:var(--mut);font-size:13px}details.dsel summar
 
     <div class="mk-card">
       <div class="dgt" style="margin-top:0">📥 Импорт выгрузки чата (WhatsApp/Telegram)</div>
-      <div class="note">В WhatsApp: откройте чат → «Ещё» → «Экспорт чата» → «Без медиафайлов» и отправьте файл сюда. Я найду в переписке объявления о телефонах с ценами (АКБ, память, цвет) и добавлю их в базу. При повторной загрузке того же чата уже добавленные сообщения не задвоятся.</div>
-      <input type="file" id="mkChatFile" accept=".txt" onchange="mkChatFileLoad(event)" style="color:#fff;margin-bottom:8px">
+      <div class="note">В WhatsApp: чат → «Ещё» → «Экспорт чата» (с медиа или без — не важно, медиа просто не попадёт в базу). Получится .zip или .txt — любой из них можно выбрать здесь. Можно выбрать сразу несколько файлов за раз (например, несколько чатов). Я найду в них объявления о телефонах с ценами (АКБ, память, цвет) и добавлю в базу — при повторной загрузке тех же файлов дубликатов не будет.</div>
+      <input type="file" id="mkChatFile" accept=".txt,.zip,text/plain,application/zip" multiple onchange="mkChatFileLoad(event)" style="color:#fff;margin-bottom:8px">
       <textarea id="mkChatText" style="height:90px" placeholder="...или вставьте текст выгрузки сюда вручную"></textarea>
       <button class="btn btn-calc" style="width:100%;margin-top:8px" onclick="mkChatScan()">🔎 Разобрать выгрузку</button>
       <div id="mkChatInfo" class="note" style="margin:8px 0 0"></div>
@@ -258,6 +258,7 @@ details.dsel{margin-top:12px;color:var(--mut);font-size:13px}details.dsel summar
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 let items = [], cmpRows = [], blocks = [], markup = 3000, viewMode = 'all';
 const AED_USD = 3.68;
@@ -1219,11 +1220,36 @@ let ccImportedHashes = new Set();
 try { (JSON.parse(localStorage.getItem('fzChatHash') || '[]')).forEach(h => ccImportedHashes.add(h)); } catch (e) {}
 let ccPending = [];
 
-window.mkChatFileLoad = e => {
-  const f = e.target.files && e.target.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { $('mkChatText').value = r.result; };
-  r.readAsText(f, 'utf-8');
+function ccReadTextFile(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+    r.readAsText(file, 'utf-8');
+  });
+}
+async function ccReadAnyFile(file) {
+  if (/\.zip$/i.test(file.name) || file.type === 'application/zip') {
+    if (typeof JSZip === 'undefined') throw new Error('Не удалось загрузить библиотеку для .zip (JSZip). Проверьте интернет.');
+    const zip = await JSZip.loadAsync(file);
+    const names = Object.keys(zip.files).filter(n => /\.txt$/i.test(n) && !zip.files[n].dir);
+    if (!names.length) throw new Error('В архиве «' + file.name + '» нет текстового файла с перепиской (.txt).');
+    const pick = names.find(n => /chat/i.test(n)) || names[0];
+    return await zip.files[pick].async('text');
+  }
+  return await ccReadTextFile(file);
+}
+window.mkChatFileLoad = async e => {
+  const files = [...(e.target.files || [])];
+  if (!files.length) return;
+  $('mkChatInfo').textContent = `Загружаю ${files.length} файл(ов)…`;
+  const texts = [], errors = [];
+  for (const f of files) {
+    try { texts.push(await ccReadAnyFile(f)); }
+    catch (err) { errors.push(f.name + ': ' + (err && err.message ? err.message : err)); }
+  }
+  $('mkChatText').value = texts.join('\n\n');
+  $('mkChatInfo').textContent = `Загружено файлов: ${texts.length} из ${files.length}.` + (errors.length ? ' Ошибки: ' + errors.join('; ') : ' Теперь нажмите «Разобрать выгрузку».');
 };
 
 window.mkChatScan = () => {
